@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPT Template - Test Fixes</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        .test-pass { background-color: #d4edda; border-color: #c3e6cb; }
+        .test-fail { background-color: #f8d7da; border-color: #f5c6cb; }
+        .console-output { background: #f8f9fa; padding: 10px; border-radius: 3px; font-family: monospace; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>PPT Template - Functional Test Report</h1>
+    
+    <div class="test-section" id="js-modules-test">
+        <h3>JavaScript Module Loading Test</h3>
+        <div id="js-modules-result">Testing...</div>
+    </div>
+    
+    <div class="test-section" id="dom-elements-test">
+        <h3>DOM Elements Test</h3>
+        <div id="dom-elements-result">Testing...</div>
+    </div>
+    
+    <div class="test-section" id="accessibility-test">
+        <h3>Accessibility Test</h3>
+        <div id="accessibility-result">Testing...</div>
+    </div>
+    
+    <div class="test-section" id="animation-test">
+        <h3>Animation System Test</h3>
+        <div id="animation-result">Testing...</div>
+    </div>
+    
+    <div class="test-section" id="console-errors">
+        <h3>Console Error Detection</h3>
+        <div id="console-result">Testing...</div>
+        <div class="console-output" id="console-output"></div>
+    </div>
+
+    <script>
+        // Capture console errors
+        const consoleErrors = [];
+        const originalConsoleError = console.error;
+        console.error = function(...args) {
+            consoleErrors.push(args.join(' '));
+            originalConsoleError.apply(console, arguments);
+        };
+
+        // Test 1: JavaScript Module Loading
+        function testJSModules() {
+            const result = document.getElementById('js-modules-result');
+            try {
+                // Test if modules can be loaded
+                const script = document.createElement('script');
+                script.type = 'module';
+                script.textContent = `
+                    import { editorState } from './js/editorState.js';
+                    import { showToast } from './js/utils.js';
+                    
+                    if (editorState && typeof showToast === 'function') {
+                        document.getElementById('js-modules-result').innerHTML = '<span style="color: green;">✓ All modules loaded successfully</span>';
+                        document.getElementById('js-modules-result').parentElement.classList.add('test-pass');
+                    } else {
+                        document.getElementById('js-modules-result').innerHTML = '<span style="color: red;">✗ Module loading failed</span>';
+                        document.getElementById('js-modules-result').parentElement.classList.add('test-fail');
+                    }
+                `;
+                document.head.appendChild(script);
+            } catch (error) {
+                result.innerHTML = '<span style="color: red;">✗ Module loading error: ' + error.message + '</span>';
+                result.parentElement.classList.add('test-fail');
+            }
+        }
+
+        // Test 2: DOM Elements
+        function testDOMElements() {
+            const result = document.getElementById('dom-elements-result');
+            const requiredElements = [
+                'landing-page', 'login-page', 'register-page', 
+                'dashboard-page', 'gallery-page', 'studio-page'
+            ];
+            
+            let missing = [];
+            requiredElements.forEach(id => {
+                if (!document.getElementById(id)) {
+                    missing.push(id);
+                }
+            });
+            
+            if (missing.length === 0) {
+                result.innerHTML = '<span style="color: green;">✓ All required DOM elements found</span>';
+                result.parentElement.classList.add('test-pass');
+            } else {
+                result.innerHTML = '<span style="color: red;">✗ Missing elements: ' + missing.join(', ') + '</span>';
+                result.parentElement.classList.add('test-fail');
+            }
+        }
+
+        // Test 3: Accessibility
+        function testAccessibility() {
+            const result = document.getElementById('accessibility-result');
+            const issues = [];
+            
+            // Check for aria-labels on theme toggles
+            const themeToggles = document.querySelectorAll('.theme-toggle');
+            themeToggles.forEach((toggle, index) => {
+                if (!toggle.hasAttribute('aria-label')) {
+                    issues.push(`Theme toggle ${index + 1} missing aria-label`);
+                }
+            });
+            
+            // Check for form labels
+            const forms = document.querySelectorAll('.auth-form');
+            forms.forEach((form, formIndex) => {
+                const inputs = form.querySelectorAll('input');
+                inputs.forEach((input, inputIndex) => {
+                    if (!input.id) {
+                        issues.push(`Form ${formIndex + 1} input ${inputIndex + 1} missing ID`);
+                    }
+                    const label = form.querySelector(`label[for="${input.id}"]`);
+                    if (!label) {
+                        issues.push(`Form ${formIndex + 1} input ${inputIndex + 1} missing associated label`);
+                    }
+                });
+            });
+            
+            if (issues.length === 0) {
+                result.innerHTML = '<span style="color: green;">✓ All accessibility requirements met</span>';
+                result.parentElement.classList.add('test-pass');
+            } else {
+                result.innerHTML = '<span style="color: red;">✗ Accessibility issues: ' + issues.join(', ') + '</span>';
+                result.parentElement.classList.add('test-fail');
+            }
+        }
+
+        // Test 4: Animation System
+        function testAnimationSystem() {
+            const result = document.getElementById('animation-result');
+            try {
+                // Test if animation elements exist
+                const canvasSlide = document.getElementById('canvas-slide');
+                const playBtn = document.getElementById('play-animation-btn');
+                
+                if (canvasSlide && playBtn) {
+                    result.innerHTML = '<span style="color: green;">✓ Animation system elements found</span>';
+                    result.parentElement.classList.add('test-pass');
+                } else {
+                    result.innerHTML = '<span style="color: red;">✗ Animation system elements missing</span>';
+                    result.parentElement.classList.add('test-fail');
+                }
+            } catch (error) {
+                result.innerHTML = '<span style="color: red;">✗ Animation system error: ' + error.message + '</span>';
+                result.parentElement.classList.add('test-fail');
+            }
+        }
+
+        // Test 5: Console Errors
+        function testConsoleErrors() {
+            const result = document.getElementById('console-result');
+            const output = document.getElementById('console-output');
+            
+            if (consoleErrors.length === 0) {
+                result.innerHTML = '<span style="color: green;">✓ No console errors detected</span>';
+                result.parentElement.classList.add('test-pass');
+                output.textContent = 'No errors captured';
+            } else {
+                result.innerHTML = '<span style="color: red;">✗ ' + consoleErrors.length + ' console errors detected</span>';
+                result.parentElement.classList.add('test-fail');
+                output.textContent = consoleErrors.join('\n');
+            }
+        }
+
+        // Run all tests
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                testJSModules();
+                testDOMElements();
+                testAccessibility();
+                testAnimationSystem();
+                testConsoleErrors();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

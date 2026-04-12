@@ -1,0 +1,23 @@
+# PPT Template Designer - Project Dependencies
+# =============================================
+# This file lists all Python dependencies for the project.
+# The backend has its own requirements.txt with pinned versions.
+#
+# Quick Install:
+#   pip install -r requirements.txt
+#
+# For backend-specific install (recommended):
+#   cd backend && pip install -r requirements.txt
+
+# ─── Core Backend Dependencies ───────────────────────
+-r backend/requirements.txt
+
+# ─── Additional Test Dependencies ────────────────────
+# (for running tests in /tests folder)
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# ─── Development Tools (optional) ────────────────────
+# black>=23.0.0        # Code formatter
+# flake8>=6.0.0        # Linter
+# mypy>=1.0.0          # Type checker

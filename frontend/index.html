@@ -1,0 +1,3608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPT Template - AI Presentation Design Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #a78bfa;
+            --gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%);
+            --gradient-hover: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #8b5cf6 100%);
+
+            /* Light theme defaults (fallback) */
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-sidebar: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --header-bg: rgba(255, 255, 255, 0.8);
+            --primary-hover-bg: rgba(99, 102, 241, 0.1);
+
+            /* Reference colors */
+            --bg-light: #f8fafc;
+            --bg-card-light: #ffffff;
+            --bg-sidebar-light: #f1f5f9;
+            --text-primary-light: #0f172a;
+            --text-secondary-light: #64748b;
+            --border-light: #e2e8f0;
+
+            --bg-dark: #0c0f17;
+            --bg-card-dark: #151925;
+            --bg-sidebar-dark: #0d1117;
+            --text-primary-dark: #f1f5f9;
+            --text-secondary-dark: #94a3b8;
+            --border-dark: #1e293b;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark {
+            --bg: #0c0f17;
+            --bg-card: #151925;
+            --bg-sidebar: #0d1117;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #1e293b;
+            --glass-bg: rgba(0, 0, 0, 0.2);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --header-bg: rgba(12, 15, 23, 0.8);
+            --primary-hover-bg: rgba(99, 102, 241, 0.15);
+        }
+
+        body.light {
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-sidebar: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --header-bg: rgba(255, 255, 255, 0.8);
+            --primary-hover-bg: rgba(99, 102, 241, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            transition: var(--transition);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-col {
+            flex-direction: column;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .gap-1 {
+            gap: 0.25rem;
+        }
+
+        .gap-2 {
+            gap: 0.5rem;
+        }
+
+        .gap-3 {
+            gap: 0.75rem;
+        }
+
+        .gap-4 {
+            gap: 1rem;
+        }
+
+        .gap-6 {
+            gap: 1.5rem;
+        }
+
+        .p-2 {
+            padding: 0.5rem;
+        }
+
+        .p-3 {
+            padding: 0.75rem;
+        }
+
+        .p-4 {
+            padding: 1rem;
+        }
+
+        .p-6 {
+            padding: 1.5rem;
+        }
+
+        .m-2 {
+            margin: 0.5rem;
+        }
+
+        .m-4 {
+            margin: 1rem;
+        }
+
+        .text-sm {
+            font-size: 0.875rem;
+        }
+
+        .text-xs {
+            font-size: 0.75rem;
+        }
+
+        .font-medium {
+            font-weight: 500;
+        }
+
+        .font-semibold {
+            font-weight: 600;
+        }
+
+        .font-bold {
+            font-weight: 700;
+        }
+
+        .rounded {
+            border-radius: var(--radius-md);
+        }
+
+        .rounded-lg {
+            border-radius: var(--radius-lg);
+        }
+
+        .rounded-xl {
+            border-radius: var(--radius-xl);
+        }
+
+        .rounded-2xl {
+            border-radius: var(--radius-2xl);
+        }
+
+        .shadow-sm {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .shadow-md {
+            box-shadow: var(--shadow-md);
+        }
+
+        .shadow-lg {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        .h-full {
+            height: 100%;
+        }
+
+        .overflow-hidden {
+            overflow: hidden;
+        }
+
+        .overflow-auto {
+            overflow: auto;
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        .absolute {
+            position: absolute;
+        }
+
+        .cursor-pointer {
+            cursor: pointer;
+        }
+
+        .transition {
+            transition: var(--transition);
+        }
+
+        .opacity-50 {
+            opacity: 0.5;
+        }
+
+        .opacity-70 {
+            opacity: 0.7;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: var(--radius-xl);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--gradient-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-sidebar);
+            border-color: var(--primary);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+        .btn-ghost:hover {
+            background: var(--bg-sidebar);
+            color: var(--text-primary);
+        }
+
+        .btn-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            padding: 0;
+            border-radius: var(--radius-lg);
+        }
+
+        .btn-sm {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.75rem;
+        }
+
+        .btn-lg {
+            padding: 0.875rem 1.75rem;
+            font-size: 1rem;
+        }
+
+        /* Input */
+        .input {
+            width: 100%;
+            padding: 0.625rem 1rem;
+            font-size: 0.875rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .card-hover:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        /* Glass effect */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Page Container */
+        .page {
+            min-height: 100vh;
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Landing Page Background Video */
+        #landing-page {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .landing-bg-video,
+        .landing-bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .landing-bg-video {
+            object-fit: cover;
+        }
+
+        .landing-bg-overlay {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        #landing-page.active .landing-bg-video,
+        #landing-page.active .landing-bg-overlay {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ==================== LANDING PAGE ==================== */
+        .landing {
+            min-height: 100vh;
+            background: var(--bg);
+            overflow: hidden;
+        }
+
+        .landing-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--gradient);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .landing-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .landing-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .landing-nav a:hover {
+            color: var(--text-primary);
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 60%, rgba(139, 92, 246, 0.1), transparent);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            background: var(--gradient);
+            color: white;
+            padding: 0.125rem 0.5rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            max-width: 900px;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .hero-title .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        .hero-preview {
+            margin-top: 4rem;
+            width: 100%;
+            max-width: 1100px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .preview-slide {
+            aspect-ratio: 16/9;
+            background: transparent;
+            border-radius: var(--radius-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .preview-content {
+            position: absolute;
+            top: 50%;
+            left: 5%;
+            transform: translateY(-50%);
+            z-index: 10;
+            text-align: left;
+        }
+
+        .preview-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .preview-subtitle {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 3rem;
+            height: 3rem;
+            background: var(--gradient);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            font-size: 1.125rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-desc {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        /* Modes Section */
+        .modes-section {
+            padding: 6rem 2rem;
+        }
+
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .mode-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .mode-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .mode-card:hover::before {
+            opacity: 1;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mode-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.25rem 0.75rem;
+            background: var(--bg-sidebar);
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .mode-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .mode-desc {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.125rem;
+        }
+
+        /* Footer */
+        .landing-footer {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* ==================== AUTH PAGES ==================== */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background:
+                radial-gradient(ellipse 60% 40% at 50% 0%, rgba(99, 102, 241, 0.1), transparent),
+                var(--bg);
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-2xl);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .social-btns {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary);
+            background: var(--bg-sidebar);
+        }
+
+        /* ==================== DASHBOARD PAGE ==================== */
+        .dashboard {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dashboard-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .dashboard-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .credits-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .template-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .template-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .template-preview {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .template-preview-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .template-preview-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            backdrop-filter: blur(2px);
+        }
+
+        .template-card:hover .template-preview-overlay {
+            opacity: 1;
+        }
+
+        .template-preview-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+        }
+
+        .template-preview-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .template-info {
+            padding: 1.25rem;
+        }
+
+        .template-name {
+            font-weight: 600;
+            margin-bottom: 0.375rem;
+            font-size: 1rem;
+        }
+
+        .template-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            margin-bottom: 0.75rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .template-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            gap: 0.5rem;
+        }
+
+        .template-badge {
+            display: inline-block;
+            background: var(--primary-hover-bg);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .template-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-download {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .btn-download-icon {
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .btn-download:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        .btn-download.loading .btn-download-icon {
+            animation: spin 1s linear infinite;
+        }
+
+        .btn-download.success {
+            background: #10b981 !important;
+        }
+
+        .btn-download.error {
+            background: #ef4444 !important;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Gallery States */
+        .gallery-loading,
+        .gallery-empty,
+        .gallery-error {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        .gallery-loading {
+            gap: 1rem;
+        }
+
+        .gallery-empty,
+        .gallery-error {
+            gap: 1rem;
+        }
+
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-text {
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        .empty-icon,
+        .error-icon {
+            font-size: 3rem;
+            opacity: 0.6;
+        }
+
+        .gallery-empty h3,
+        .gallery-error h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .gallery-empty p,
+        .gallery-error p {
+            font-size: 0.9375rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            max-width: 350px;
+            word-wrap: break-word;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .toast-info {
+            border-left: 3px solid var(--primary);
+        }
+
+        .toast-success {
+            border-left: 3px solid #10b981;
+        }
+
+        .toast-error {
+            border-left: 3px solid #ef4444;
+            color: #ef4444;
+        }
+
+        .toast-warning {
+            border-left: 3px solid #f59e0b;
+            color: #f59e0b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .templates-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important;
+                padding: 1rem;
+            }
+
+            .template-card {
+                min-height: auto;
+            }
+
+            .btn-download {
+                font-size: 0.875rem;
+            }
+
+            .toast {
+                bottom: 0.75rem;
+                right: 0.75rem;
+                left: 0.75rem;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .templates-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1rem;
+                padding: 0.75rem;
+            }
+
+            .gallery-loading,
+            .gallery-empty,
+            .gallery-error {
+                min-height: 300px;
+                padding: 2rem 1rem;
+            }
+
+            .loading-spinner {
+                width: 40px;
+                height: 40px;
+            }
+
+            .empty-icon,
+            .error-icon {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* ==================== GALLERY PAGE ==================== */
+        .gallery-page-inner {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+        }
+
+        .gallery-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .gallery-header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .gallery-title-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .gallery-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Filter Pills */
+        .gallery-filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-card);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .gallery-filter-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 2rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .gallery-filter-pill:hover {
+            border-color: var(--primary);
+            color: var(--text-primary);
+        }
+
+        .gallery-filter-pill.active {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+        }
+
+        .filter-icon {
+            font-size: 1rem;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid-wrapper {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Gallery Cards */
+        .gallery-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            transition: var(--transition);
+            animation: galleryCardIn 0.4s ease-out both;
+        }
+
+        .gallery-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-card-preview {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-card:hover .gallery-card-image {
+            transform: scale(1.03);
+        }
+
+        .gallery-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            backdrop-filter: blur(2px);
+        }
+
+        .gallery-card:hover .gallery-card-overlay {
+            opacity: 1;
+        }
+
+        .gallery-card-body {
+            padding: 1.25rem;
+        }
+
+        .gallery-card-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--cat-color, var(--primary));
+            background: color-mix(in srgb, var(--cat-color, var(--primary)) 12%, transparent);
+            padding: 0.25rem 0.625rem;
+            border-radius: 1rem;
+            margin-bottom: 0.625rem;
+        }
+
+        .gallery-card-name {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.375rem;
+            line-height: 1.3;
+        }
+
+        .gallery-card-desc {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Gallery State Wrapper */
+        .gallery-state-wrapper {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-secondary);
+            gap: 1rem;
+        }
+
+        .gallery-state-wrapper h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .gallery-state-wrapper .empty-icon,
+        .gallery-state-wrapper .error-icon {
+            font-size: 3rem;
+            opacity: 0.6;
+        }
+
+        .spinning {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes galleryCardIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Gallery Responsive */
+        @media (max-width: 768px) {
+            .gallery-header {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 0.75rem;
+                align-items: flex-start;
+            }
+
+            .gallery-filter-bar {
+                padding: 0.75rem 1rem;
+            }
+
+            .gallery-grid-wrapper {
+                padding: 1rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-filter-pill {
+                font-size: 0.8125rem;
+                padding: 0.375rem 0.75rem;
+            }
+        }
+
+        /* ==================== STUDIO PAGE ==================== */
+        .studio {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+        }
+
+        .studio-navbar {
+            height: 60px;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .studio-nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .studio-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .studio-logo-icon {
+            width: 2rem;
+            height: 2rem;
+            background: var(--gradient);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb-current {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .studio-nav-center {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .studio-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .credits-mini {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.75rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .studio-main {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Left Panel */
+        .studio-sidebar {
+            width: 260px;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sidebar-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-tab {
+            flex: 1;
+            padding: 0.75rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .sidebar-tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-sidebar);
+        }
+
+        .sidebar-tab.active {
+            color: var(--primary);
+            background: var(--bg-sidebar);
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: -1px;
+        }
+
+        .sidebar-tab-icon {
+            font-size: 1.125rem;
+        }
+
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .sidebar-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .slides-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .slide-thumb {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slide-thumb:hover {
+            border-color: var(--primary);
+        }
+
+        .slide-thumb.active {
+            border-color: var(--primary);
+            background: var(--primary-hover-bg);
+        }
+
+        .slide-thumb-preview {
+            width: 60px;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.625rem;
+            font-weight: 600;
+        }
+
+        .slide-thumb-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .slide-thumb-title {
+            font-size: 0.75rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .slide-thumb-num {
+            font-size: 0.625rem;
+            color: var(--text-secondary);
+        }
+
+        .layout-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        .layout-option {
+            aspect-ratio: 16/9;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            padding: 0.5rem;
+        }
+
+        .layout-option:hover {
+            border-color: var(--primary);
+        }
+
+        .layout-option.active {
+            border-color: var(--primary);
+            background: var(--primary-hover-bg);
+        }
+
+        .layout-icon {
+            font-size: 1.25rem;
+        }
+
+        .layout-label {
+            font-size: 0.625rem;
+            color: var(--text-secondary);
+        }
+
+        .theme-presets {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+
+        .theme-preset {
+            aspect-ratio: 1;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .theme-preset:hover {
+            transform: scale(1.05);
+        }
+
+        .theme-preset.active {
+            border-color: var(--primary);
+        }
+
+        .animation-packs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        .animation-pack {
+            padding: 0.75rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .animation-pack:hover {
+            border-color: var(--primary);
+        }
+
+        .animation-pack.active {
+            border-color: var(--primary);
+            background: var(--primary-hover-bg);
+        }
+
+        .animation-pack-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .animation-pack-name {
+            font-size: 0.625rem;
+            font-weight: 500;
+        }
+
+        .ai-generator {
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid var(--primary);
+            border-radius: var(--radius-lg);
+        }
+
+        .ai-generator-title {
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ai-generator-desc {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Center Canvas */
+        .studio-canvas {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-sidebar);
+            min-width: 0;
+        }
+
+        .canvas-toolbar {
+            height: 48px;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0 1rem;
+        }
+
+        .toolbar-btn {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .toolbar-btn:hover {
+            background: var(--bg);
+            color: var(--text-primary);
+        }
+
+        .toolbar-btn.active {
+            background: var(--bg);
+            border-color: var(--border);
+            color: var(--text-primary);
+        }
+
+        .canvas-area {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow: auto;
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            aspect-ratio: 16/9;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+        }
+
+        .canvas-slide {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+        }
+
+        .canvas-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.2) 0%, transparent 50%);
+        }
+
+        .slide-element {
+            position: absolute;
+            transition: all 0.3s ease;
+        }
+
+        .slide-title {
+            top: 15%;
+            left: 8%;
+            right: 8%;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .slide-subtitle {
+            top: 35%;
+            left: 15%;
+            right: 15%;
+            font-size: clamp(0.875rem, 2vw, 1.125rem);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .slide-content {
+            top: 55%;
+            left: 10%;
+            right: 10%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .content-block {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            text-align: center;
+            color: white;
+        }
+
+        .content-block-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content-block-text {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        .canvas-controls {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .play-btn {
+            width: 3rem;
+            height: 3rem;
+            background: var(--gradient);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+            transition: var(--transition);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        /* Right Panel */
+        .studio-properties {
+            width: 300px;
+            background: var(--bg-card);
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .properties-header {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .properties-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .properties-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .properties-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .property-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            font-size: 0.8125rem;
+        }
+
+        .property-label {
+            color: var(--text-secondary);
+        }
+
+        .property-value {
+            font-weight: 500;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+
+        .timeline-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .timeline-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .timeline-container {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        /* Time Ruler */
+        .tl-ruler {
+            position: relative;
+            height: 22px;
+            margin-left: 100px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-sidebar);
+            user-select: none;
+            overflow: hidden;
+        }
+
+        .tl-ruler-mark {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--border);
+            font-size: 0;
+        }
+
+        .tl-ruler-mark.major {
+            background: var(--text-secondary);
+            font-size: 0.625rem;
+            color: var(--text-secondary);
+            padding-top: 2px;
+            padding-left: 4px;
+            width: auto;
+        }
+
+        /* Track rows */
+        .tl-tracks {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .tl-track {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            border-bottom: 1px solid var(--border);
+            min-height: 3rem;
+        }
+
+        .tl-track:last-child {
+            border-bottom: none;
+        }
+
+        .tl-track-label {
+            padding: 0.75rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .timeline-element-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            background: var(--gradient);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        /* Lane: horizontal strip where blocks live */
+        .tl-lane {
+            position: relative;
+            min-height: 3rem;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
+        }
+
+        /* Animation block (positioned) */
+        .tl-block {
+            position: absolute;
+            top: 0.375rem;
+            height: 2rem;
+            min-width: 10px;
+            background: var(--gradient);
+            border-radius: var(--radius-sm);
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+            display: flex;
+            align-items: center;
+            padding: 0 0.5rem;
+            font-size: 0.625rem;
+            font-weight: 500;
+            color: white;
+            white-space: nowrap;
+            overflow: hidden;
+            transition: box-shadow 0.15s ease;
+            z-index: 1;
+        }
+
+        .tl-block:hover {
+            box-shadow: 0 2px 10px rgba(99, 102, 241, 0.5);
+            z-index: 2;
+        }
+
+        .tl-block.tl-active {
+            cursor: grabbing;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.6);
+            z-index: 10;
+            opacity: 0.9;
+        }
+
+        .tl-block.trigger-click {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .tl-block.trigger-auto {
+            background: var(--gradient);
+        }
+
+        /* Overlap warning */
+        .tl-block.tl-overlap {
+            outline: 2px dashed #ef4444;
+            outline-offset: 1px;
+        }
+
+        .tl-block-label {
+            pointer-events: none;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Resize handles */
+        .tl-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            cursor: ew-resize;
+            z-index: 2;
+        }
+
+        .tl-handle-left {
+            left: 0;
+            border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+        }
+
+        .tl-handle-right {
+            right: 0;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        }
+
+        .tl-handle:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Add button in track */
+        .tl-add-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            background: transparent;
+            border: none;
+            border-left: 1px solid var(--border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .tl-add-btn:hover {
+            background: var(--bg-sidebar);
+            color: var(--primary);
+        }
+
+        /* Drag tooltip */
+        .tl-tooltip {
+            position: fixed;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.25rem 0.5rem;
+            font-size: 0.6875rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            pointer-events: none;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+
+        .add-animation-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--bg);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .add-animation-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-hover-bg);
+        }
+
+        /* Animation Classes */
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.5s ease-out forwards;
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.5s ease-out forwards;
+        }
+
+        .animate-pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -30%);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Animating Elements */
+        .animating .slide-title {
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        .animating .slide-subtitle {
+            animation: slideUp 0.6s ease-out 0.3s forwards;
+        }
+
+        .animating .slide-content {
+            animation: slideUp 0.6s ease-out 0.6s forwards;
+        }
+
+        .animating .content-block {
+            animation: scaleIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animating .content-block:nth-child(1) {
+            animation-delay: 0.8s;
+        }
+
+        .animating .content-block:nth-child(2) {
+            animation-delay: 1s;
+        }
+
+        .animating .content-block:nth-child(3) {
+            animation-delay: 1.2s;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .studio-sidebar {
+                position: fixed;
+                left: -260px;
+                top: 60px;
+                bottom: 0;
+                z-index: 90;
+                transition: left 0.3s ease;
+            }
+
+            .studio-sidebar.open {
+                left: 0;
+            }
+
+            .studio-properties {
+                position: fixed;
+                right: -300px;
+                top: 60px;
+                bottom: 0;
+                z-index: 90;
+                transition: right 0.3s ease;
+            }
+
+            .studio-properties.open {
+                right: 0;
+            }
+
+            .mobile-toggle {
+                display: flex !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .landing-header {
+                padding: 1rem;
+            }
+
+            .landing-nav {
+                display: none;
+            }
+
+            .hero-section {
+                padding: 6rem 1rem 3rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+
+            .features-grid,
+            .modes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .templates-grid {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .studio-navbar {
+                padding: 0 0.5rem;
+            }
+
+            .breadcrumb {
+                display: none;
+            }
+
+            .canvas-toolbar {
+                overflow-x: auto;
+                justify-content: flex-start;
+            }
+
+            .timeline-track {
+                grid-template-columns: 80px 1fr;
+            }
+
+            .timeline-header-row {
+                grid-template-columns: 80px 1fr;
+            }
+        }
+
+        .mobile-toggle {
+            display: none;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 80;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Theme toggle */
+        .theme-toggle {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: var(--radius-lg);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.125rem;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--primary);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        /* Animations for page transitions */
+        .page-transition-enter {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .page-transition-enter-active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        /* Color picker styling */
+        .color-picker-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 2rem;
+            height: 2rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.active {
+            border-color: var(--text-primary);
+        }
+
+        /* Font selector */
+        .font-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .font-option {
+            padding: 0.5rem 0.75rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.875rem;
+        }
+
+        .font-option:hover {
+            border-color: var(--primary);
+        }
+
+        .font-option.active {
+            border-color: var(--primary);
+            background: var(--primary-hover-bg);
+        }
+
+        .font-inter {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-space {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Panel close button for mobile */
+        .panel-close {
+            display: none;
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            width: 2rem;
+            height: 2rem;
+            border-radius: var(--radius-md);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 1024px) {
+            .panel-close {
+                display: flex;
+            }
+        }
+
+        /* ═══ Toast Notifications ═══════════════════════════ */
+        .toast-container {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-width: 380px;
+            pointer-events: none;
+        }
+
+        .toast {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-lg);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-xl);
+            font-size: 0.8125rem;
+            color: var(--text-primary);
+            pointer-events: auto;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .toast.toast-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toast.toast-exit {
+            opacity: 0;
+            transform: translateX(100%);
+        }
+
+        .toast-icon {
+            flex-shrink: 0;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .toast-success .toast-icon { background: #10b981; color: white; }
+        .toast-error .toast-icon   { background: #ef4444; color: white; }
+        .toast-warning .toast-icon  { background: #f59e0b; color: white; }
+        .toast-info .toast-icon     { background: #6366f1; color: white; }
+
+        .toast-msg {
+            flex: 1;
+            line-height: 1.3;
+        }
+
+        .toast-close {
+            flex-shrink: 0;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .toast-close:hover {
+            background: var(--bg);
+            color: var(--text-primary);
+        }
+
+        /* ═══ Autosave Status ═══════════════════════════════ */
+        .autosave-status {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .autosave-status.visible { opacity: 1; }
+        .autosave-status.saving  { color: var(--text-secondary); }
+        .autosave-status.saved   { color: #10b981; }
+        .autosave-status.error   { color: #ef4444; }
+
+        .autosave-spinner {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        /* ═══ Button Loading State ══════════════════════════ */
+        .btn-loading {
+            opacity: 0.7;
+            cursor: not-allowed !important;
+            pointer-events: none;
+        }
+
+        .btn-spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body class="light">
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <!-- Background Video -->
+        <video class="landing-bg-video" autoplay loop muted playsinline disablepictureinpicture>
+            <source src="Videos/15397272_1080_1920_30fps.mp4" type="video/mp4">
+        </video>
+        <div class="landing-bg-overlay"></div>
+        
+        <header class="landing-header">
+            <div class="logo">
+                <div class="logo-icon">📊</div>
+                <span>PPT Template</span>
+            </div>
+            <nav class="landing-nav">
+                <a href="#">Features</a>
+                <a href="#">Pricing</a>
+                <a href="#" id="nav-gallery-link">Templates</a>
+                <a href="#">Docs</a>
+            </nav>
+            <div class="flex gap-2">
+                <button class="btn btn-ghost" id="landing-login-btn">Log in</button>
+                <button class="btn btn-primary" id="landing-signup-btn">Sign up</button>
+                <button class="theme-toggle" title="Toggle theme" aria-label="Toggle dark/light theme">🌙</button>
+            </div>
+        </header>
+
+        <section class="hero-section">
+            <div class="hero-bg"></div>
+            <div class="hero-badge">
+                ✨ AI-Powered Design <span>New</span>
+            </div>
+            <h1 class="hero-title">
+                Design Animated <span class="gradient-text">PowerPoint Templates</span> with AI
+            </h1>
+            <p class="hero-subtitle">
+                Create stunning, fully animated presentation templates in minutes.
+                Control animations with a visual timeline, preview in real-time, and export directly to .pptx
+            </p>
+            <div class="hero-actions">
+                <button class="btn btn-primary btn-lg" id="hero-start-btn">
+                    🎨 Start Designing
+                </button>
+                <button class="btn btn-secondary btn-lg" id="hero-demo-btn">
+                    ▶ Watch Demo
+                </button>
+            </div>
+
+            <div class="hero-preview">
+                <div class="hero-preview-window">
+                    <div class="preview-slide">
+                       
+                        <div class="preview-content">
+                            <div class="preview-title">AI-Powered Presentations</div>
+                            <div class="preview-subtitle">Create. Animate. Export.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <section class="features-section">
+            <div class="section-header">
+                <div class="section-label">Features</div>
+                <h2 class="section-title">Everything You Need</h2>
+                <p class="section-subtitle">Powerful tools to create professional presentations faster than ever</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3 class="feature-title">AI Template Generator</h3>
+                    <p class="feature-desc">Describe your idea and let AI generate beautiful, professionally designed
+                        templates instantly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎬</div>
+                    <h3 class="feature-title">Visual Animation Timeline</h3>
+                    <p class="feature-desc">Drag, drop, and resize animation blocks. Control timing and triggers with an
+                        intuitive interface.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <h3 class="feature-title">Real-Time Preview</h3>
+                    <p class="feature-desc">See your animations play out instantly. Click triggers and auto-animations
+                        work just like in PowerPoint.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3 class="feature-title">Export to .pptx</h3>
+                    <p class="feature-desc">Download fully functional PowerPoint files with all animations preserved and
+                        ready to present.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="modes-section">
+            <div class="section-header">
+                <div class="section-label">Design Modes</div>
+                <h2 class="section-title">Choose Your Workflow</h2>
+                <p class="section-subtitle">Flexible modes for every type of creator</p>
+            </div>
+            <div class="modes-grid">
+                <div class="mode-card">
+                    <div class="mode-badge">🤖 AI Mode</div>
+                    <h3 class="mode-title">AI Assistant</h3>
+                    <p class="mode-desc">Tell our AI what you need — theme, colors, content — and watch it generate a
+                        complete template in seconds.</p>
+                </div>
+                <div class="mode-card">
+                    <div class="mode-badge">✏️ Manual Mode</div>
+                    <h3 class="mode-title">Full Control</h3>
+                    <p class="mode-desc">Build from scratch with complete control over every element, layout, and
+                        animation timing.</p>
+                </div>
+                <div class="mode-card">
+                    <div class="mode-badge">🎲 Random Mode</div>
+                    <h3 class="mode-title">Get Inspired</h3>
+                    <p class="mode-desc">Let randomness generate creative combinations. Perfect for breaking writer's
+                        block and finding inspiration.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Create?</h2>
+                <p class="cta-subtitle">Join thousands of designers creating stunning presentations with AI</p>
+                <button class="btn btn-primary btn-lg" id="cta-signup-btn">
+                    Get Started Free
+                </button>
+            </div>
+        </section>
+
+        <footer class="landing-footer">
+            <p>© 2026 PPT Template. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Auth Pages -->
+    <div id="login-page" class="page">
+        <div class="auth-page">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                        <div class="logo-icon">📊</div>
+                        <span>PPT Template</span>
+                    </div>
+                    <h1 class="auth-title">Welcome back</h1>
+                    <p class="auth-subtitle">Sign in to continue designing</p>
+                </div>
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label" for="login-email">Email</label>
+                        <input type="email" id="login-email" class="input" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="login-password">Password</label>
+                        <input type="password" id="login-password" class="input" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">Sign In</button>
+                </form>
+                <div class="divider">or</div>
+                <div class="social-btns">
+                    <button class="social-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                            <path fill="currentColor"
+                                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                            <path fill="currentColor"
+                                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                            <path fill="currentColor"
+                                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                        </svg>
+                        Google
+                    </button>
+                    <button class="social-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                        GitHub
+                    </button>
+                </div>
+                <p class="form-footer">
+                    Don't have an account? <a href="#">Sign up</a>
+                </p>
+                <button class="btn btn-ghost" style="margin-top: 1rem;">
+                    ← Back to Home
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="register-page" class="page">
+        <div class="auth-page">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                        <div class="logo-icon">📊</div>
+                        <span>PPT Template</span>
+                    </div>
+                    <h1 class="auth-title">Create account</h1>
+                    <p class="auth-subtitle">Start designing amazing presentations</p>
+                </div>
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label" for="register-name">Full Name</label>
+                        <input type="text" id="register-name" class="input" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="register-email">Email</label>
+                        <input type="email" id="register-email" class="input" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="register-password">Password</label>
+                        <input type="password" id="register-password" class="input" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">Create Account</button>
+                </form>
+                <div class="divider">or</div>
+                <div class="social-btns">
+                    <button class="social-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                            <path fill="currentColor"
+                                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                            <path fill="currentColor"
+                                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                            <path fill="currentColor"
+                                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                        </svg>
+                        Google
+                    </button>
+                    <button class="social-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                        GitHub
+                    </button>
+                </div>
+                <p class="form-footer">
+                    Already have an account? <a href="#">Sign in</a>
+                </p>
+                <button class="btn btn-ghost" style="margin-top: 1rem;">
+                    ← Back to Home
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="page">
+        <div class="dashboard">
+            <header class="dashboard-header">
+                <div class="logo">
+                    <div class="logo-icon">📊</div>
+                    <span>PPT Template</span>
+                </div>
+                <div class="dashboard-actions">
+                    <div class="credits-badge">
+                        ⚡ <span id="credits-count">50</span> credits
+                    </div>
+                    <button class="theme-toggle" title="Toggle theme" aria-label="Toggle dark/light theme">🌙</button>
+                    <button class="btn btn-primary">
+                        + Create New Template
+                    </button>
+                    <div class="user-avatar"
+                        style="width: 2.5rem; height: 2.5rem; background: var(--gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                        JD
+                    </div>
+                </div>
+            </header>
+
+            <div class="templates-grid" id="templates-grid">
+                <!-- Templates will be rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Page -->
+    <div id="gallery-page" class="page">
+        <div class="gallery-page-inner">
+            <header class="gallery-header">
+                <div class="gallery-header-left">
+                    <button class="btn btn-ghost" id="gallery-back-btn">← Back</button>
+                    <div class="gallery-title-group">
+                        <h1 class="gallery-title">Template Gallery</h1>
+                        <p class="gallery-subtitle">Browse and download professional presentation templates</p>
+                    </div>
+                </div>
+                <button class="theme-toggle" title="Toggle theme">🌙</button>
+            </header>
+
+            <div class="gallery-filter-bar" id="gallery-filters">
+                <!-- Filter pills rendered by JS -->
+            </div>
+
+            <div class="gallery-grid-wrapper">
+                <div class="gallery-grid" id="templates-gallery-grid">
+                    <!-- Template cards rendered by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Studio Page -->
+    <div id="studio-page" class="page">
+        <div id="editor-root">
+            <div class="studio">
+                <nav class="studio-navbar">
+                    <div class="studio-nav-left">
+                        <button class="btn btn-ghost btn-icon mobile-toggle">
+                            ☰
+                        </button>
+                        <div class="studio-logo">
+                            <div class="studio-logo-icon">📊</div>
+                            <span>PPT Template</span>
+                        </div>
+                        <div class="breadcrumb">
+                            <span>Dashboard</span>
+                            <span>/</span>
+                            <span class="breadcrumb-current">Marketing Presentation</span>
+                        </div>
+                    </div>
+                    <div class="studio-nav-center">
+                        <button class="btn btn-ghost btn-sm">
+                            ← Exit
+                        </button>
+                        <button class="btn btn-secondary btn-sm" id="save-template-btn">
+                            💾 Save
+                        </button>
+                    </div>
+                    <div class="studio-nav-right">
+                        <div class="credits-mini">
+                            ⚡ <span>45</span>
+                        </div>
+                        <button class="theme-toggle" title="Toggle theme" aria-label="Toggle dark/light theme">🌙</button>
+                        <button class="btn btn-primary btn-sm" id="export-pptx-btn">
+                            📦 Export .pptx
+                        </button>
+                        <div class="user-avatar"
+                            style="width: 2rem; height: 2rem; background: var(--gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem; font-weight: 600;">
+                            JD
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="studio-main">
+                    <!-- Left Sidebar -->
+                    <aside class="studio-sidebar" id="studio-sidebar">
+                        <button class="panel-close">✕</button>
+                        <div class="sidebar-tabs">
+                            <button class="sidebar-tab active" data-tab="slides">
+                                <span class="sidebar-tab-icon">📑</span>
+                                Slides
+                            </button>
+                            <button class="sidebar-tab" data-tab="layout">
+                                <span class="sidebar-tab-icon">📐</span>
+                                Layout
+                            </button>
+                            <button class="sidebar-tab" data-tab="theme">
+                                <span class="sidebar-tab-icon">🎨</span>
+                                Theme
+                            </button>
+                            <button class="sidebar-tab" data-tab="animation">
+                                <span class="sidebar-tab-icon">🎬</span>
+                                Animate
+                            </button>
+                            <button class="sidebar-tab" data-tab="ai">
+                                <span class="sidebar-tab-icon">🤖</span>
+                                AI
+                            </button>
+                        </div>
+                        <div class="sidebar-content">
+                            <!-- Slides Tab -->
+                            <div class="sidebar-panel" id="tab-slides" style="display: block;">
+                                <div class="sidebar-section">
+                                    <div class="sidebar-section-title">Slides</div>
+                                    <div class="slides-list" id="slides-list">
+                                        <div class="slide-thumb active" data-slide-id="slide_1">
+                                            <div class="slide-thumb-preview">1</div>
+                                            <div class="slide-thumb-info">
+                                                <div class="slide-thumb-title">Title Slide</div>
+                                                <div class="slide-thumb-num">Slide 1</div>
+                                            </div>
+                                        </div>
+                                        <div class="slide-thumb" data-slide-id="slide_2">
+                                            <div class="slide-thumb-preview"
+                                                style="background: linear-gradient(135deg, #065f46 0%, #0d9488 100%);">2
+                                            </div>
+                                            <div class="slide-thumb-info">
+                                                <div class="slide-thumb-title">Content Slide</div>
+                                                <div class="slide-thumb-num">Slide 2</div>
+                                            </div>
+                                        </div>
+                                        <div class="slide-thumb" data-slide-id="slide_3">
+                                            <div class="slide-thumb-preview"
+                                                style="background: linear-gradient(135deg, #7c2d12 0%, #ea580c 100%);">3
+                                            </div>
+                                            <div class="slide-thumb-info">
+                                                <div class="slide-thumb-title">Stats Slide</div>
+                                                <div class="slide-thumb-num">Slide 3</div>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-ghost btn-sm w-full" style="margin-top: 0.5rem;">
+                                            + Add Slide
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Layout Tab -->
+                            <div class="sidebar-panel" id="tab-layout" style="display: none;">
+                                <div class="sidebar-section">
+                                    <div class="sidebar-section-title">Layout Presets</div>
+                                    <div class="layout-grid">
+                                        <div class="layout-option active">
+                                            <span class="layout-icon">☰</span>
+                                            <span class="layout-label">Title</span>
+                                        </div>
+                                        <div class="layout-option">
+                                            <span class="layout-icon">▣</span>
+                                            <span class="layout-label">Content</span>
+                                        </div>
+                                        <div class="layout-option">
+                                            <span class="layout-icon">▦</span>
+                                            <span class="layout-label">Grid</span>
+                                        </div>
+                                        <div class="layout-option">
+                                            <span class="layout-icon">⛶</span>
+                                            <span class="layout-label">Full</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Theme Tab -->
+                            <div class="sidebar-panel" id="tab-theme" style="display: none;">
+                                <div class="sidebar-section">
+                                    <div class="sidebar-section-title">Color Themes</div>
+                                    <div class="theme-presets">
+                                        <div class="theme-preset active"
+                                            style="background: linear-gradient(135deg, #1e1b4b, #312e81, #4c1d95);">
+                                        </div>
+                                        <div class="theme-preset"
+                                            style="background: linear-gradient(135deg, #065f46, #0d9488, #2dd4bf);">
+                                        </div>
+                                        <div class="theme-preset"
+                                            style="background: linear-gradient(135deg, #7c2d12, #ea580c, #fb923c);">
+                                        </div>
+                                        <div class="theme-preset"
+                                            style="background: linear-gradient(135deg, #1e3a5f, #3b82f6, #60a5fa);">
+                                        </div>
+                                        <div class="theme-preset"
+                                            style="background: linear-gradient(135deg, #1f2937, #4b5563, #9ca3af);">
+                                        </div>
+                                        <div class="theme-preset"
+                                            style="background: linear-gradient(135deg, #7f1d1d, #dc2626, #f87171);">
+                                        </div>
+                                        <div class="theme-preset"
+                                            style="background: linear-gradient(135deg, #1c1917, #57534e, #a8a29e);">
+                                        </div>
+                                        <div class="theme-preset"
+                                            style="background: linear-gradient(135deg, #111827, #6366f1, #818cf8);">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="sidebar-section">
+                                    <div class="sidebar-section-title">Typography</div>
+                                    <div class="font-options">
+                                        <div class="font-option font-inter active">Inter (Sans-serif)</div>
+                                        <div class="font-option font-space">Space Grotesk</div>
+                                        <div class="font-option">Georgia (Serif)</div>
+                                        <div class="font-option">Courier (Mono)</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Animation Tab -->
+                            <div class="sidebar-panel" id="tab-animation" style="display: none;">
+                                <div class="sidebar-section">
+                                    <div class="sidebar-section-title">Animation Packs</div>
+                                    <div class="animation-packs-grid">
+                                        <div class="animation-pack active">
+                                            <div class="animation-pack-icon">✨</div>
+                                            <div class="animation-pack-name">Basic</div>
+                                        </div>
+                                        <div class="animation-pack">
+                                            <div class="animation-pack-icon">🔥</div>
+                                            <div class="animation-pack-name">Dynamic</div>
+                                        </div>
+                                        <div class="animation-pack">
+                                            <div class="animation-pack-icon">🌊</div>
+                                            <div class="animation-pack-name">Flow</div>
+                                        </div>
+                                        <div class="animation-pack">
+                                            <div class="animation-pack-icon">💫</div>
+                                            <div class="animation-pack-name">Energy</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="sidebar-section">
+                                    <div class="sidebar-section-title">Quick Add</div>
+                                    <div class="animation-packs-grid">
+                                        <div class="animation-pack">
+                                            <div class="animation-pack-name">Fade In</div>
+                                        </div>
+                                        <div class="animation-pack">
+                                            <div class="animation-pack-name">Slide Up</div>
+                                        </div>
+                                        <div class="animation-pack">
+                                            <div class="animation-pack-name">Scale In</div>
+                                        </div>
+                                        <div class="animation-pack">
+                                            <div class="animation-pack-name">Pulse</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- AI Tab -->
+                            <div class="sidebar-panel" id="tab-ai" style="display: none;">
+                                <div class="sidebar-section">
+                                    <div class="ai-generator">
+                                        <div class="ai-generator-title">
+                                            🤖 AI Generator
+                                        </div>
+                                        <p class="ai-generator-desc">
+                                            Describe your ideal slide and let AI generate a custom template for you.
+                                        </p>
+                                        <textarea class="input" id="ai-prompt-input"
+                                            style="min-height: 80px; resize: none; margin-bottom: 0.75rem;"
+                                            placeholder="e.g., Create a modern tech startup pitch deck with purple accents..."></textarea>
+                                        <button class="btn btn-primary w-full" id="generate-ai-template">
+                                            ✨ Generate Template
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="sidebar-section">
+                                    <div class="sidebar-section-title">Quick Prompts</div>
+                                    <div class="animation-packs-grid">
+                                        <div class="animation-pack">
+                                            <div class="animation-pack-name">Business</div>
+                                        </div>
+                                        <div class="animation-pack">
+                                            <div class="animation-pack-name">Creative</div>
+                                        </div>
+                                        <div class="animation-pack">
+                                            <div class="animation-pack-name">Minimal</div>
+                                        </div>
+                                        <div class="animation-pack">
+                                            <div class="animation-pack-name">Bold</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Center Canvas -->
+                    <main class="studio-canvas">
+                        
+                        <div class="canvas-toolbar">
+                            <button class="toolbar-btn active">Select</button>
+                            <button class="toolbar-btn">Text</button>
+                            <button class="toolbar-btn">Shape</button>
+                            <button class="toolbar-btn">Image</button>
+                            <button class="toolbar-btn">Icon</button>
+                            <button class="toolbar-btn">→</button>
+                            <button class="toolbar-btn">←</button>
+                        </div>
+                        <div class="canvas-area">
+                            
+                            <div class="canvas-wrapper">
+                                <div class="canvas-slide" id="canvas-slide">
+                                    <div class="slide-element slide-title" id="slide-title" data-element-id="title_1"
+                                        data-element-type="text" data-slide-id="slide_1">AI-Powered Presentations</div>
+                                    <div class="slide-element slide-subtitle" id="slide-subtitle"
+                                        data-element-id="subtitle_1" data-element-type="text" data-slide-id="slide_1">
+                                        Create. Animate. Export.</div>
+                                    <div class="slide-element slide-content" id="slide-content"
+                                        data-element-id="content_1" data-element-type="grid" data-slide-id="slide_1">
+                                        <div class="content-block">
+                                            <div class="content-block-icon">🎨</div>
+                                            <div class="content-block-text">Custom Designs</div>
+                                        </div>
+                                        <div class="content-block">
+                                            <div class="content-block-icon">⚡</div>
+                                            <div class="content-block-text">AI Powered</div>
+                                        </div>
+                                        <div class="content-block">
+                                            <div class="content-block-icon">📦</div>
+                                            <div class="content-block-text">Easy Export</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="canvas-controls">
+                                    <button class="play-btn" id="play-animation-btn">▶</button>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+
+                    <!-- Right Panel -->
+                    <aside class="studio-properties" id="studio-properties">
+                        <button class="panel-close">✕</button>
+                        <div class="properties-header">Properties</div>
+                        <div class="properties-content">
+                            <div class="properties-section">
+                                <div class="properties-title">Selected Element</div>
+                                <div class="property-row">
+                                    <span class="property-label">Type</span>
+                                    <span class="property-value">Title</span>
+                                </div>
+                                <div class="property-row">
+                                    <span class="property-label">Position</span>
+                                    <span class="property-value">Top 15%</span>
+                                </div>
+                            </div>
+
+                            <div class="properties-section">
+                                <div class="properties-title">Quick Actions</div>
+                                <button class="btn btn-secondary btn-sm w-full" style="margin-bottom: 0.5rem;">
+                                    Duplicate
+                                </button>
+                                <button class="btn btn-secondary btn-sm w-full" style="margin-bottom: 0.5rem;">
+                                    Delete
+                                </button>
+                                <button class="btn btn-secondary btn-sm w-full">
+                                    Bring to Front
+                                </button>
+                            </div>
+
+                            <!-- Timeline Section -->
+                            <div class="timeline-section">
+                                <div class="timeline-header">
+                                    <span class="timeline-title">🎬 Animation Timeline</span>
+                                    <div class="timeline-actions">
+                                        <button class="btn btn-ghost btn-sm" id="reset-timeline-btn">↺</button>
+                                    </div>
+                                </div>
+                                <div class="timeline-container">
+                                    <!-- Time ruler (populated by JS) -->
+                                    <div class="tl-ruler" id="timeline-ruler"></div>
+                                    <!-- Tracks (populated by JS from editorState.animations) -->
+                                    <div class="tl-tracks" id="tl-tracks"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay for mobile -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- API Configuration -->
+    <script>
+        // Set API_URL from environment variable or auto-detect
+        // For production: set window.API_URL = 'https://your-api.com' before this script
+        if (!window.API_URL) {
+            console.log('[API Config] Auto-detecting API endpoint based on environment');
+        }
+    </script>
+
+    <script>
+        // Theme toggle fallback (non-module)
+        window.fallbackToggleTheme = function() {
+            const body = document.body;
+            const currentTheme = body.classList.contains('dark') ? 'dark' : 'light';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            body.classList.remove('light', 'dark');
+            body.classList.add(newTheme);
+            localStorage.setItem('ppt-theme', newTheme);
+            document.querySelectorAll('.theme-toggle').forEach(btn => {
+                btn.textContent = newTheme === 'light' ? '🌙' : '☀️';
+            });
+            console.log('[Theme Fallback] Switched to:', newTheme);
+        };
+        
+        // Apply saved theme on load
+        (function() {
+            const saved = localStorage.getItem('ppt-theme') || 'light';
+            document.body.classList.remove('light', 'dark');
+            document.body.classList.add(saved);
+        })();
+    </script>
+
+    <!-- JS Modules -->
+    <script type="module" src="js/editorEvents.js"></script>
+    <script type="module">
+        import { initGallery } from './js/templateGallery.js';
+
+        // Page navigation helper
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                if (pageId === 'gallery-page') initGallery();
+            }
+        }
+
+        // Gallery nav link
+        const galleryLink = document.getElementById('nav-gallery-link');
+        if (galleryLink) {
+            galleryLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('gallery-page');
+            });
+        }
+
+        // Gallery → back button
+        const backBtn = document.getElementById('gallery-back-btn');
+        if (backBtn) {
+            backBtn.addEventListener('click', () => showPage('landing-page'));
+        }
+
+        // Theme Toggle functionality
+        function toggleTheme() {
+            const body = document.body;
+            if (body.classList.contains('light')) {
+                body.classList.remove('light');
+                body.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                updateThemeToggleButtons();
+            } else {
+                body.classList.remove('dark');
+                body.classList.add('light');
+                localStorage.setItem('theme', 'light');
+                updateThemeToggleButtons();
+            }
+        }
+
+        function updateThemeToggleButtons() {
+            const currentTheme = document.body.classList.contains('dark') ? 'dark' : 'light';
+            document.querySelectorAll('.theme-toggle').forEach(btn => {
+                btn.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+            });
+        }
+
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.body.classList.remove('light', 'dark');
+            document.body.classList.add(savedTheme);
+            updateThemeToggleButtons();
+        }
+
+        document.querySelectorAll('.theme-toggle').forEach(btn => {
+            btn.addEventListener('click', toggleTheme);
+        });
+
+        initializeTheme();
+    </script>
+</body>
+
+</html>

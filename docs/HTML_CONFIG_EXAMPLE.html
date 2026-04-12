@@ -1,0 +1,35 @@
+<!--
+    Production API Configuration Example
+
+    Use this snippet in your HTML before the module script to configure
+    the API endpoint for production environments.
+
+    Replace https://api.yourdomain.com with your actual backend API URL.
+-->
+
+<!-- Development: API on same host (typical for deployed apps) -->
+<script>
+    // Option 1: Auto-detect (recommended if API is on same host/domain)
+    // Remove this script tag and let the app auto-detect based on hostname
+    window.API_URL = window.location.protocol + '//' + window.location.host;
+    console.log('[Config] API URL:', window.API_URL);
+</script>
+
+<!-- Production: API on different host -->
+<!--
+<script>
+    window.API_URL = 'https://api.yourdomain.com';
+    console.log('[Config] API URL:', window.API_URL);
+</script>
+-->
+
+<!-- Development: Local backend -->
+<!--
+<script>
+    window.API_URL = 'http://localhost:5000';
+    console.log('[Config] API URL:', window.API_URL);
+</script>
+-->
+
+<!-- This must come after window.API_URL is set -->
+<script type="module" src="js/editorEvents.js"></script>
