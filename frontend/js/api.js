@@ -7,7 +7,7 @@
 import { editorState, serializeState, loadState } from './editorState.js';
 import { showToast } from './utils.js';
 
-const API_BASE_URL = window.API_URL || "http://localhost:5000";
+const API_BASE_URL = "https://ai-ppt-template-designer.onrender.com";
 
 // ── Token Management ───────────────────────────────
 
