@@ -29,7 +29,7 @@ export function getApiBaseUrl() {
 
     // Production detection: if not on localhost, check for environment
     const hostname = window.location.hostname;
-    if (hostname !== 'localhost' && hostname !== '127.0.0.1') {
+    if (hostname !== 'localhost' && hostname !== 'https://ai-ppt-template-designer.onrender.com') {
         // In production, assume API is on the same host
         const protocol = window.location.protocol;
         const apiUrl = `${protocol}//${window.location.host}`;
