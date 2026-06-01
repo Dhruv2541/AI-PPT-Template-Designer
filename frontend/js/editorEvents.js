@@ -7,7 +7,7 @@
 import { editorState, deleteTemplate as removeTemplate, updateCredits, serializeState, loadState } from './editorState.js';
 import { playAllAnimations, stopAllAnimations, resetAnimations } from './animationEngine.js';
 import { initTimelineResize, renderTimelineBlocks } from './timelineResize.js';
-import { saveTemplate as apiSaveTemplate, exportPPT as apiExportPPT, generateTemplate, setToken, login, register } from './api.js';
+import { saveTemplate as apiSaveTemplate, exportPPT as apiExportPPT, generateTemplate, setToken, login, register, getUsage } from './api.js';
 import { initAutosave, forceSave, triggerAutosave, initKeyboardShortcuts, registerShortcut, showToast, setButtonLoading } from './utils.js';
 import { TemplateGallery } from './templateGallery.js';
 
@@ -72,6 +72,49 @@ function showDashboard() {
     } else {
         // Refresh gallery if already initialized
         window.templateGallery.refresh();
+    }
+
+    // Check and show API usage
+    updateApiUsageBadge();
+}
+
+async function updateApiUsageBadge() {
+    const badge = document.getElementById('api-usage-badge');
+    if (!badge) return;
+
+    // Only fetch if logged in (token exists)
+    if (!localStorage.getItem('ppt_auth_token')) return;
+
+    try {
+        const usage = await getUsage();
+        if (usage && !usage.error) {
+            badge.style.display = 'inline-flex';
+            // Save to dataset for modal
+            badge.dataset.ai = usage.ai_requests_count || 0;
+            badge.dataset.image = usage.image_requests_count || 0;
+            badge.dataset.export = usage.export_count || 0;
+        }
+    } catch (err) {
+        console.warn('Could not fetch API usage:', err);
+    }
+}
+
+function showUsageModal() {
+    const badge = document.getElementById('api-usage-badge');
+    const modal = document.getElementById('usage-modal');
+    if (!badge || !modal) return;
+
+    document.getElementById('usage-ai').textContent = badge.dataset.ai || 0;
+    document.getElementById('usage-image').textContent = badge.dataset.image || 0;
+    document.getElementById('usage-export').textContent = badge.dataset.export || 0;
+
+    modal.style.setProperty('display', 'flex', 'important');
+}
+
+function closeUsageModal() {
+    const modal = document.getElementById('usage-modal');
+    if (modal) {
+        modal.style.setProperty('display', 'none', 'important');
     }
 }
 
@@ -480,6 +523,13 @@ function bindEvents() {
     // CTA section
     const ctaBtn = document.getElementById('cta-signup-btn') || document.querySelector('.cta-section .btn-primary');
     safeAttach(ctaBtn, 'click', () => showAuth('register'), 'CTA Signup Button');
+
+    // API Usage Modal Events
+    const apiUsageBadge = document.getElementById('api-usage-badge');
+    safeAttach(apiUsageBadge, 'click', showUsageModal, 'API Usage Badge');
+
+    const closeUsageBtn = document.getElementById('close-usage-modal');
+    safeAttach(closeUsageBtn, 'click', closeUsageModal, 'Close Usage Modal Btn');
 
     // Login form
     const loginForm = document.querySelector('#login-page .auth-form');

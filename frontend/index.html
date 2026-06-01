@@ -3106,8 +3106,8 @@
                     <span>PPT Template</span>
                 </div>
                 <div class="dashboard-actions">
-                    <div class="credits-badge">
-                        ⚡ <span id="credits-count">50</span> credits
+                    <div class="credits-badge" id="api-usage-badge" style="display: none; cursor: pointer;" title="Click to view API usage limits">
+                        ⚡ <span id="credits-count">API Usage</span>
                     </div>
                     <button class="theme-toggle" title="Toggle theme" aria-label="Toggle dark/light theme">🌙</button>
                     <button class="btn btn-primary">
@@ -3123,6 +3123,37 @@
             <div class="templates-grid" id="templates-grid">
                 <!-- Templates will be rendered here -->
             </div>
+        </div>
+    </div>
+
+    <!-- API Usage Modal -->
+    <div class="modal-overlay" id="usage-modal" style="display: none !important; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999999; align-items: center; justify-content: center;">
+        <div class="modal" style="background: var(--bg-card); padding: 2rem; border-radius: 1rem; width: 90%; max-width: 400px; box-shadow: var(--shadow-lg);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 style="margin: 0;">API Usage (24h)</h3>
+                <button class="btn btn-ghost" id="close-usage-modal" style="padding: 0.5rem;">✕</button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);">
+                    <span>🤖 AI Generation</span>
+                    <strong><span id="usage-ai">0</span> / 10</strong>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);">
+                    <span>🖼️ Image Generation</span>
+                    <strong><span id="usage-image">0</span> / 20</strong>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);">
+                    <span>📥 PPT Exports</span>
+                    <strong><span id="usage-export">0</span> / 15</strong>
+                </div>
+            </div>
+
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1.5rem; text-align: center;">
+                Limits reset 24 hours after your first request.
+            </p>
         </div>
     </div>
 

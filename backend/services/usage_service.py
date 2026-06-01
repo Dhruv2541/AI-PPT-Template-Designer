@@ -26,7 +26,12 @@ def get_or_create_usage(user_id):
         
     # Check for 24-hour rollover
     now = datetime.now(timezone.utc)
-    if now - usage.last_reset_at >= timedelta(hours=24):
+    # Ensure usage.last_reset_at is offset-aware
+    last_reset = usage.last_reset_at
+    if last_reset.tzinfo is None:
+        last_reset = last_reset.replace(tzinfo=timezone.utc)
+
+    if now - last_reset >= timedelta(hours=24):
         logger.info(f"Resetting 24h API quotas for user_id {user_id}")
         usage.ai_requests_count = 0
         usage.image_requests_count = 0

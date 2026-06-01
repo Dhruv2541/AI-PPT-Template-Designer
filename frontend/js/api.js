@@ -191,6 +191,26 @@ export async function generateImage(prompt) {
     }
 }
 
+// ── Usage ────────────────────────────────────────────
+
+/**
+ * Get current API usage limits for the user.
+ * @returns {Promise<Object>}
+ */
+export async function getUsage() {
+    console.log('[API] getUsage');
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/usage`, {
+            headers: authHeaders()
+        });
+        return await response.json();
+    } catch (err) {
+        console.warn('[API] getUsage failed:', err);
+        return { error: 'Failed to fetch usage' };
+    }
+}
+
 // ── Export ───────────────────────────────────────────
 
 /**
